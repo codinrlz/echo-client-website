@@ -1,1 +1,110 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Echo Client, an independent Minecraft Java launcher in development."><title>Echo Client | Your Minecraft. Your way.</title><link rel="stylesheet" href="style.css"><link rel="icon" href="logo.png"></head><body><header><a class="brand" href="index.html">ECHO CLIENT</a><nav aria-label="Main navigation"><a href="#features">Features</a><a href="#roadmap">Roadmap</a><a href="guide.html">Setup guide</a><a href="privacy.html">Privacy</a><a href="#contact">Contact</a></nav></header><main><section class="hero"><div><span class="eyebrow">DEVELOPMENT PREVIEW · v0.6</span><h1>Your Minecraft.<br>Your way.</h1><p>Echo Client is an independent Minecraft Java Edition launcher focused on performance, freedom and compatibility. Built for a flexible, local-first experience.</p><a class="button" href="downloads/EchoClient-v0.6-python.zip" download>Download v0.6 (Python ZIP)</a> <a href="guide.html">Setup guide</a><p>Early tester build. Microsoft sign-in is experimental, and modpack installation is not included.</p></div><img src="logo.png" alt="Golden Echo dog logo"></section><section id="features"><h2>Built around the player</h2><div class="grid"><article class="card"><h3>Instance management</h3><p>Create and organize separate Minecraft configurations with individual folders and memory settings.</p></article><article class="card"><h3>Native Apple Silicon</h3><p>The launcher runs natively on Apple Silicon. Modern vanilla Minecraft launching has been tested on a Mac.</p></article><article class="card"><h3>Accessible interface</h3><p>Adjustable interface scaling from 75% to 200% and a consistent dark interface.</p></article><article class="card"><h3>Microsoft authentication</h3><p>Experimental browser sign-in shows more detail when it fails. Minecraft API approval and authenticated gameplay are not verified.</p></article></div></section><section id="roadmap"><h2>Development roadmap</h2><div class="grid"><article class="card"><span class="eyebrow">TESTED IN DEVELOPMENT</span><h3>v0.1–0.3</h3><p>Launcher foundation, instance management, scaling and experimental vanilla installation and launching.</p></article><article class="card"><span class="eyebrow">EARLIER PREVIEWS</span><h3>v0.4–0.5</h3><p>Experimental Microsoft sign-in, automatic Java selection, and Fabric and Forge installation.</p></article><article class="card"><span class="eyebrow">CURRENT PREVIEW</span><h3>v0.6</h3><p>Browse Modrinth mods for your instance’s Minecraft version and loader. Single mod downloads are checked against Modrinth’s SHA-512 hash. Dependencies, modpacks, and mod removal are not included.</p></article><article class="card"><span class="eyebrow">PLANNED</span><h3>Future releases</h3><p>Improved instance mod management, CurseForge support, and bundled in-game tools including Echo Fullbright. No release date announced.</p></article></div></section><section id="contact"><h2>Contact the project</h2><p>For project questions or website feedback, use the <a href="https://github.com/codinrlz/echo-client-website/issues">GitHub issue tracker</a>. Do not post passwords, account tokens or other private information.</p></section></main><footer>Echo Client is an independent project, not affiliated with or endorsed by Mojang or Microsoft. Minecraft is a trademark of Microsoft. <a href="privacy.html">Privacy policy</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Download Echo Client and learn how to set up the independent Minecraft Java launcher.">
+  <title>Echo Client | Your Minecraft. Your way.</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="logo.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="brand" href="#main">ECHO CLIENT</a>
+  <nav aria-label="Main navigation">
+    <a href="#download">Download</a>
+    <a href="#setup">Setup</a>
+    <a href="#echo-mods">Echo HUD</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#help">Help</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero" id="download" aria-labelledby="title">
+    <div>
+      <span class="eyebrow">DEVELOPMENT PREVIEW · v0.8.1</span>
+      <h1 id="title">Your Minecraft.<br>Your way.</h1>
+      <p>Echo Client is an independent Minecraft Java launcher. Keep your worlds and mods in separate instances, then try the first in-game Echo HUD.</p>
+      <div class="actions">
+        <a class="button" href="downloads/EchoClient-v0.8.1-python.zip" download>Download v0.8.1 (Python ZIP)</a>
+        <a href="#setup">Quick setup ↓</a>
+      </div>
+      <p class="fine">Source preview for testers, not a Mac installer. The desktop launcher runs locally; Minecraft does not run in this browser.</p>
+    </div>
+    <img src="logo.png" alt="Golden Echo dog logo" width="320" height="320">
+  </section>
+
+  <section id="setup" aria-labelledby="setup-title">
+    <span class="eyebrow">QUICK START · APPLE SILICON</span>
+    <h2 id="setup-title">From ZIP to launcher</h2>
+    <ol class="steps">
+      <li>Extract the ZIP and open the <code>EchoClient</code> folder. Use native ARM64 Python 3.12. If you use PyCharm, open the folder as a project and select your Python interpreter.</li>
+      <li>In Terminal, open that folder (the one with <code>main.py</code>) and run:
+        <pre class="card"><code>python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python main.py</code></pre>
+      </li>
+      <li>Open <strong>Instances → Create instance</strong>. To test ordinary Minecraft first, choose <strong>Vanilla</strong>, select your game version, and press <strong>Play</strong>. Use a Java runtime that matches that Minecraft version and your computer.</li>
+    </ol>
+    <p>Internet is required for dependency and game downloads. Minecraft Java Edition ownership is required. Microsoft sign-in is experimental and this preview does not ship an approved application ID.</p>
+  </section>
+
+  <section id="echo-mods" aria-labelledby="hud-title">
+    <span class="eyebrow">EXPERIMENTAL · FABRIC 26.4</span>
+    <h2 id="hud-title">Try the Echo HUD</h2>
+    <div class="card">
+      <ol class="steps">
+        <li>Create a <strong>Minecraft 26.4</strong> instance with the <strong>Fabric</strong> loader, not Vanilla.</li>
+        <li>Check <strong>Enable experimental Echo HUD (Fabric 26.4)</strong> in the instance editor.</li>
+        <li>Select a full native <strong>Java 25 JDK</strong> when prompted, then press <strong>Play</strong>. A runtime without <code>javac</code> won’t work for the first build.</li>
+      </ol>
+      <p>Echo attempts to download Gradle, compile the HUD locally, and install Fabric API. There’s no prebuilt HUD JAR in the ZIP. The HUD source draws FPS and coordinates; compilation and in-game behavior have not been verified for this preview.</p>
+      <p>If it fails, see <a href="#help">Troubleshooting</a>. Keep a separate instance with the HUD unchecked for ordinary Minecraft.</p>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="features-title">
+    <span class="eyebrow">IN THE DOWNLOAD</span>
+    <h2 id="features-title">What you can try now</h2>
+    <div class="grid">
+      <article class="card"><h3>Instances</h3><p>Separate game folders, memory settings, mod lists, and logs. Test Vanilla, Fabric, or Forge without changing your usual profile.</p></article>
+      <article class="card"><h3>Mods and dependencies</h3><p>Search Modrinth by game version and loader. Echo checks downloaded files against their published hashes and resolves supported required dependencies. Optional dependencies and unsupported mods may still need manual setup.</p></article>
+      <article class="card"><h3>Installed mod tools</h3><p>From an instance’s Mods tab, import a local JAR, enable or disable mods, remove them, or try <strong>Repair dependencies</strong>.</p></article>
+    </div>
+  </section>
+
+  <section id="roadmap" aria-labelledby="roadmap-title">
+    <span class="eyebrow">PLANNED · NO RELEASE DATES</span>
+    <h2 id="roadmap-title">What’s next</h2>
+    <div class="grid">
+      <article class="card"><h3>More Echo mods</h3><p>Freelook, Fullbright, Zoom, and more HUD controls. The first HUD experiment does not include these.</p></article>
+      <article class="card"><h3>Servers</h3><p>Save favorite servers and jump back in from the launcher.</p></article>
+      <article class="card"><h3>Cosmetics</h3><p>A wardrobe for things like capes, hats, and emotes.</p></article>
+      <article class="card"><h3>Echo Together</h3><p>Invite friends and play together without setting up a dedicated server.</p></article>
+      <article class="card"><h3>Echo Doctor</h3><p>Expand today’s local logs and basic checks into guided diagnosis and repair.</p></article>
+      <article class="card"><h3>Echo+</h3><p>Optional supporter features and cosmetics. No gameplay or performance advantages.</p></article>
+    </div>
+    <p>CurseForge and full modpack importing are not in this preview.</p>
+  </section>
+
+  <section id="help" aria-labelledby="help-title">
+    <span class="eyebrow">TROUBLESHOOTING</span>
+    <h2 id="help-title">If something doesn’t launch</h2>
+    <details><summary>The HUD build failed</summary><p>Check that your instance is Fabric 26.4 and its Java is the full native JDK 25. Look for <code>echo-build/build.log</code> in the launcher’s data folder. On macOS, that folder is <code>~/Library/Application Support/EchoClient</code>.</p></details>
+    <details><summary>A mod is missing a dependency</summary><p>In the instance’s Mods tab, run <strong>Repair dependencies</strong>. It checks enabled JARs against Modrinth and attempts to install supported required dependencies. Check the Logs tab for mods it cannot identify and for version or loader conflicts.</p></details>
+    <details><summary>Can I keep my current instances?</summary><p>Yes. The ZIP contains launcher code, not your worlds. Back up the Echo Client data folder before testing a new preview. Use a new instance for experiments.</p></details>
+    <details><summary>What changed since v0.6?</summary><p>v0.7 improved the instance view and installed-mod tools. v0.7.1 added required Modrinth dependencies and repair. v0.8.1 adds the opt-in Fabric 26.4 HUD experiment.</p><p><a href="downloads/EchoClient-v0.6-python.zip" download>Older v0.6 Python preview</a></p></details>
+    <p>To report a problem, include your Echo Client version, Minecraft version, loader, and the relevant error in the <a href="https://github.com/codinrlz/echo-client-website/issues">public issue tracker</a>. Don’t share access tokens, account details, or unredacted logs.</p>
+  </section>
+
+  <section id="privacy" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">Privacy</h2>
+    <p>Preferences, instance files, and logs stay on your computer. No Echo account or Echo backend is required. Experimental browser-based Microsoft sign-in keeps tokens in memory rather than saving them across sessions. Echo does not ask you to type a Microsoft password into the launcher.</p>
+    <p>The launcher contacts Microsoft and Minecraft for sign-in and game installation, Modrinth and its file hosts for mod searches and downloads, and Gradle and build repositories if you try the HUD. These services have their own privacy policies. This static site uses no custom analytics, ads, or sign-in forms. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a> for its hosting service.</p>
+  </section>
+</main>
+<footer>Echo Client is an independent project, not affiliated with Mojang or Microsoft. <a href="#download">Back to download</a></footer>
+</body>
+</html>

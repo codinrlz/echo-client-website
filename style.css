@@ -1,3 +1,16 @@
 :root{color-scheme:dark;--gold:#ffb800;--muted:#b5b5bd}*{box-sizing:border-box}body{margin:0;background:#111113;color:#f5f5f5;font:16px/1.65 system-ui,sans-serif}a{color:var(--gold)}header,main,footer{max-width:1080px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:1px solid #333}nav{display:flex;gap:20px;flex-wrap:wrap}nav a{text-decoration:none;color:#ddd}.brand{font-weight:800;color:var(--gold);text-decoration:none}.hero{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:32px;padding:64px 0}.hero img{width:100%;max-width:320px;justify-self:center;border-radius:24px}h1{font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.05;margin:16px 0}h2{font-size:1.7rem;margin-top:40px}h3{margin:0 0 8px}p{color:var(--muted)}.eyebrow{color:var(--gold);font-size:.8rem;letter-spacing:.14em;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{background:#1d1d20;border:1px solid #343438;border-radius:14px;padding:24px}.button{display:inline-block;background:var(--gold);color:#111;font-weight:700;padding:12px 20px;border-radius:9px;text-decoration:none}section{margin-bottom:44px}footer{border-top:1px solid #333;font-size:.85rem;color:var(--muted)}a:focus-visible{outline:3px solid white;outline-offset:4px}@media(max-width:650px){.hero{grid-template-columns:1fr;padding:32px 0}.hero img{max-width:180px;grid-row:1}header,main,footer{padding:20px}}
 
 pre{overflow-x:auto} :not(pre)>code{overflow-wrap:anywhere}
+
+/* Homepage sections and anchors */
+h2{line-height:1.2;margin:8px 0 20px}
+section[id]{scroll-margin-top:20px}main>section:not(.hero){border-top:1px solid #343438;padding-top:32px}
+.actions{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.fine{font-size:.9rem}.hero img{height:auto}
+.steps{padding-left:1.5em}.steps li+li{margin-top:.65em}
+.steps pre{max-width:100%;margin:12px 0}.grid .card{min-width:0}
+.card p:last-child{margin-bottom:0}
+details{border-bottom:1px solid #343438;padding:12px 0}
+summary{cursor:pointer;font-weight:650}summary:focus-visible{outline:3px solid white;outline-offset:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#111;padding:10px;z-index:1}
+@media(max-width:650px){nav{gap:8px 16px}.hero img{justify-self:start;max-width:132px}.hero{gap:20px}.grid{grid-template-columns:minmax(0,1fr)}}
