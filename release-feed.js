@@ -14,10 +14,13 @@ function parts(version) {
 function compare(a, b) {
   return a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
 }
-function artifact(name) {
+function artifact(name, allowUpdater = false) {
   if (typeof name !== 'string') return null;
   const match = name.match(new RegExp('^EchoClient-v(' + versionPattern + ')-(python\\.zip|macos-setup\\.zip|macos\\.dmg)$'));
-  if (!match || match[0] !== name) return null;
+  if (!match || match[0] !== name) {
+    const updater = allowUpdater && name.match(new RegExp('^EchoClient-v(' + versionPattern + ')[.]zip$'));
+    return updater && updater[0] === name ? { name, version: updater[1], type: 'python.zip' } : null;
+  }
   return { name, version: match[1], type: match[5] };
 }
 
@@ -26,7 +29,7 @@ export function publicRelease(release) {
   if (release?.draft !== false || !release?.published_at || !new RegExp('^v' + versionPattern + '$').test(tag) || !Array.isArray(release.assets)) return [];
   const notes = 'https://github.com/' + repo + '/releases/tag/' + tag;
   return release.assets.flatMap(asset => {
-    const entry = artifact(asset?.name);
+    const entry = artifact(asset?.name, true);
     const url = 'https://github.com/' + repo + '/releases/download/' + tag + '/' + asset?.name;
     return entry && tag === 'v' + entry.version && asset.state === 'uploaded' &&
       asset.size > 0 && asset.browser_download_url === url ? [{ ...entry, url, notes }] : [];

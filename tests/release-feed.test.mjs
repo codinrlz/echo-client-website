@@ -60,3 +60,14 @@ test('homepage keeps the fallback after API errors and replaces it on success', 
   await updateHomepage(doc, server({ files:[file('0.9.0')] }));
   assert.equal(shown, 'Download v0.9.0 (Python ZIP)');
 });
+
+test('the launcher updater ZIP is also the website download', async () => {
+  const r = release('0.9.0');
+  const [asset] = r.assets;
+  const name = 'EchoClient-v0.9.0.zip';
+  r.assets = [{ ...asset, name, browser_download_url: asset.browser_download_url.replace(asset.name, name) }];
+  const [build] = await loadDownloads(server({ releases: [r] }));
+  assert.equal(build.type, 'python.zip');
+  assert.equal(build.name, name);
+});
+
