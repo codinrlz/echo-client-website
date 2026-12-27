@@ -29,10 +29,10 @@
       <p>Echo Client is an independent Minecraft Java launcher. Keep your worlds and mods in separate instances, then try the first in-game Echo HUD.</p>
       <div id="current-build" aria-live="polite">
         <div class="actions">
-          <a class="button" href="downloads/EchoClient-v0.8.1-python.zip" download>Download v0.8.1 (Python ZIP)</a>
+          <a class="button" href="https://github.com/codinrlz/echo-client-website/releases/latest">Latest stable release</a>
         </div>
       </div>
-      <p><a href="#setup">Python setup</a> · <a href="https://github.com/codinrlz/echo-client-website/releases">All GitHub releases</a></p>
+      <p><a href="https://github.com/codinrlz/echo-client-website/releases/latest">Latest stable release and setup notes</a> · <a href="https://github.com/codinrlz/echo-client-website/releases">All releases</a> · <a href="downloads/EchoClient-v0.8.1-python.zip" download>v0.8.1 preview archive</a></p>
       <p class="fine">The desktop launcher runs locally; Minecraft does not run in this browser. Check the release notes or the README inside your download for version-specific requirements.</p>
     </div>
     <img src="logo.png" alt="Golden Echo dog logo" width="320" height="320">
@@ -40,7 +40,8 @@
 
   <section id="setup" aria-labelledby="setup-title">
     <span class="eyebrow">v0.8.1 PYTHON PREVIEW · APPLE SILICON</span>
-    <h2 id="setup-title">From ZIP to launcher</h2>
+    <h2 id="setup-title">Archived preview setup</h2>
+    <p>These instructions apply to the v0.8.1 preview. For current builds, use the README included with the downloaded release.</p>
     <ol class="steps">
       <li>Extract the ZIP and open the <code>EchoClient</code> folder. Use native ARM64 Python 3.12. If you use PyCharm, open the folder as a project and select your Python interpreter.</li>
       <li>In Terminal, open that folder (the one with <code>main.py</code>) and run:
@@ -56,7 +57,7 @@ python main.py</code></pre>
 
   <section id="echo-mods" aria-labelledby="hud-title">
     <span class="eyebrow">v0.8.1 EXPERIMENT · FABRIC 26.4</span>
-    <h2 id="hud-title">Try the Echo HUD</h2>
+    <h2 id="hud-title">Archived Echo HUD experiment</h2>
     <div class="card">
       <ol class="steps">
         <li>Create a <strong>Minecraft 26.4</strong> instance with the <strong>Fabric</strong> loader, not Vanilla.</li>
@@ -70,7 +71,7 @@ python main.py</code></pre>
 
   <section id="features" aria-labelledby="features-title">
     <span class="eyebrow">v0.8.1 PYTHON PREVIEW</span>
-    <h2 id="features-title">What you can try now</h2>
+    <h2 id="features-title">What was in the v0.8.1 preview</h2>
     <div class="grid">
       <article class="card"><h3>Instances</h3><p>Separate game folders, memory settings, mod lists, and logs. Test Vanilla, Fabric, or Forge without changing your usual profile.</p></article>
       <article class="card"><h3>Mods and dependencies</h3><p>Search Modrinth by game version and loader. Echo checks downloaded files against their published hashes and resolves supported required dependencies. Optional dependencies and unsupported mods may still need manual setup.</p></article>
@@ -79,8 +80,9 @@ python main.py</code></pre>
   </section>
 
   <section id="roadmap" aria-labelledby="roadmap-title">
-    <span class="eyebrow">PLANNED · NO RELEASE DATES</span>
-    <h2 id="roadmap-title">What’s next</h2>
+    <span class="eyebrow">v0.8.1 ROADMAP ARCHIVE</span>
+    <h2 id="roadmap-title">Original roadmap</h2>
+    <p>This is the roadmap from the v0.8.1 preview, not the current feature status. See the latest release notes for current changes.</p>
     <div class="grid">
       <article class="card"><h3>More Echo mods</h3><p>Freelook, Fullbright, Zoom, and more HUD controls. The first HUD experiment does not include these.</p></article>
       <article class="card"><h3>Servers</h3><p>Save favorite servers and jump back in from the launcher.</p></article>
@@ -104,6 +106,7 @@ python main.py</code></pre>
 
   <section id="privacy" aria-labelledby="privacy-title">
     <h2 id="privacy-title">Privacy</h2>
+    <p>The following describes the v0.8.1 preview and this website. Consult the current release’s README for launcher behavior.</p>
     <p>Preferences, instance files, and logs stay on your computer. No Echo account or Echo backend is required. Experimental browser-based Microsoft sign-in keeps tokens in memory rather than saving them across sessions. Echo does not ask you to type a Microsoft password into the launcher.</p>
     <p>The launcher contacts Microsoft and Minecraft for sign-in and game installation, Modrinth and its file hosts for mod searches and downloads, and Gradle and build repositories if you try the HUD. These services have their own privacy policies. The website requests public build listings from GitHub to show downloads. It uses no custom analytics, ads, or sign-in forms. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a> for its hosting service.</p>
   </section>
