@@ -71,3 +71,13 @@ test('the launcher updater ZIP is also the website download', async () => {
   assert.equal(build.name, name);
 });
 
+
+import { readFileSync } from 'node:fs';
+test('static homepage links to latest stable release, not the preview archive', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const box = html.match(/<div id="current-build"[\s\S]*?<\/div>\s*<\/div>/)?.[0];
+  assert.ok(box);
+  assert.match(box, /href="https:\/\/github\.com\/codinrlz\/echo-client-website\/releases\/latest"/);
+  assert.doesNotMatch(box, /v0\.8\.1/);
+  assert.match(html, /v0\.8\.1 preview archive<\/a>/);
+});
